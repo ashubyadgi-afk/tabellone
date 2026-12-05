@@ -188,11 +188,9 @@ export default async function HomePage() {
     <div className="min-h-screen bg-gradient-to-b from-slate-50 via-[#F8F7FF] to-slate-50">
       <PublicNav />
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#E9EBFF] via-[#F6EFFF] to-[#FFF1E6]">
-        <div className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-[#4C4BFF]/25 blur-3xl" />
-        <div className="pointer-events-none absolute -right-20 top-8 h-96 w-96 rounded-full bg-[#E647A7]/20 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-[#FF8C3A]/25 blur-3xl" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(76,75,255,0.10),transparent_55%)]" />
+      <section className="landing-hero-bg relative overflow-hidden">
+        <div className="landing-hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-slate-50" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-6 py-16 lg:py-24">
           <div className="mx-auto max-w-3xl text-center">
             <p className="inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-1.5 text-sm font-semibold text-[#4C4BFF] shadow-sm ring-1 ring-[#4C4BFF]/20 backdrop-blur">

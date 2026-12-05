@@ -5,6 +5,15 @@ import { StatCard, Badge } from "@/components/ui";
 import { Panel } from "@/components/dashboard/DashboardUI";
 import { BannerAccountActions } from "@/components/layout/BannerAccountActions";
 import {
+  HERO_PRIMARY_BUTTON,
+  HERO_SECONDARY_BUTTON,
+  HERO_SECTION_CLASS,
+  HeroButtonIcon,
+  HeroChips,
+  HeroDecor,
+  HeroHighlight,
+} from "@/components/dashboard/HeroBanner";
+import {
   LazyBookingTrendChart as BookingTrendChart,
   LazyInvoiceTrendChart as InvoiceTrendChart,
   LazyOccupancyChart as OccupancyChart,
@@ -51,43 +60,29 @@ export default async function ImdDashboardPage() {
 
   return (
     <div className="space-y-8">
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#4C4BFF] via-[#5E49F6] to-[#8C47EE] px-7 py-8 text-white shadow-[0_20px_40px_-20px_rgba(76,75,255,0.6)] sm:px-9">
-        <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/10 blur-2xl" />
-        <div className="pointer-events-none absolute -bottom-24 right-40 h-56 w-56 rounded-full bg-[#F06B3B]/30 blur-3xl" />
+      <section className={HERO_SECTION_CLASS}>
+        <HeroDecor />
         <BannerAccountActions className="absolute right-5 top-5 z-10 sm:right-7" />
-        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70">Owner</p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-              Welcome, {greetingName}
-            </h1>
-            <p className="mt-2 max-w-xl text-sm text-white/80">
-              Inventory Management Dashboard — Ad Spaces, clients, bookings, and invoices
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2 self-start sm:self-auto">
-            <Link
-              href="/owner/imd/ad-spaces/new"
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#4C4BFF] shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-white/95"
-            >
-              <Plus className="h-4 w-4" /> Ad Space
+        <div className="relative">
+          <HeroChips role="Owner" />
+          <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+            Welcome, <HeroHighlight>{greetingName}</HeroHighlight>
+          </h1>
+          <p className="mt-2 max-w-xl text-sm text-white/80">
+            Inventory Management Dashboard — Ad Spaces, clients, bookings, and invoices
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Link href="/owner/imd/ad-spaces/new" className={HERO_PRIMARY_BUTTON}>
+              <HeroButtonIcon icon={Plus} />
+              Ad Space
             </Link>
-            <Link
-              href="/owner/imd/bookings/new"
-              className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/30 transition hover:-translate-y-0.5 hover:bg-white/25"
-            >
+            <Link href="/owner/imd/bookings/new" className={HERO_SECONDARY_BUTTON}>
               <Plus className="h-4 w-4" /> Booking
             </Link>
-            <Link
-              href="/owner/imd/clients/new"
-              className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/30 transition hover:-translate-y-0.5 hover:bg-white/25"
-            >
+            <Link href="/owner/imd/clients/new" className={HERO_SECONDARY_BUTTON}>
               <Plus className="h-4 w-4" /> Client
             </Link>
-            <Link
-              href="/owner/imd/invoices"
-              className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/30 transition hover:-translate-y-0.5 hover:bg-white/25"
-            >
+            <Link href="/owner/imd/invoices" className={HERO_SECONDARY_BUTTON}>
               <FileText className="h-4 w-4" /> Invoices
             </Link>
           </div>

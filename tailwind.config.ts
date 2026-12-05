@@ -18,6 +18,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-geist)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-geist)", "system-ui", "sans-serif"],
       },
     },
   },

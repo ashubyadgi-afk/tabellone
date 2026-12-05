@@ -6,8 +6,42 @@ import { AdvertiserNav } from "@/components/marketplace/AdvertiserNav";
 import { countCartItems } from "@/lib/services/cart.service";
 import { countWishlistItems } from "@/lib/services/wishlist.service";
 
-const linkClass =
-  "relative text-sm font-semibold text-slate-700 transition-colors duration-300 hover:text-[#4C4BFF] after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-0 after:rounded-full after:bg-gradient-to-r after:from-[#4C4BFF] after:to-[#E647A7] after:transition-all after:duration-300 hover:after:w-full";
+const linkBase =
+  "group relative inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-display text-[15px] font-bold tracking-tight text-[#26246e] transition-all duration-300 hover:-translate-y-px hover:shadow-sm";
+const dotBase = "h-2 w-2 rounded-full shadow-[0_0_0_3px] transition-transform duration-300 group-hover:scale-125";
+
+const navLinks = [
+  {
+    href: "/#billboards",
+    label: "Browse Billboards",
+    hover: "hover:bg-[#4C4BFF]/10 hover:text-[#4C4BFF]",
+    dot: "bg-[#4C4BFF] shadow-[#4C4BFF]/20",
+  },
+  {
+    href: "/#vehicle-ads",
+    label: "Vehicle Ads",
+    hover: "hover:bg-[#8C47EE]/10 hover:text-[#8C47EE]",
+    dot: "bg-[#8C47EE] shadow-[#8C47EE]/20",
+  },
+  {
+    href: "/#mall-ads",
+    label: "Mall Ads",
+    hover: "hover:bg-[#E647A7]/10 hover:text-[#E647A7]",
+    dot: "bg-[#E647A7] shadow-[#E647A7]/20",
+  },
+  {
+    href: "/map",
+    label: "Map",
+    hover: "hover:bg-[#FF8C3A]/[0.12] hover:text-[#e8711f]",
+    dot: "bg-[#FF8C3A] shadow-[#FF8C3A]/25",
+  },
+  {
+    href: "/#about",
+    label: "About",
+    hover: "hover:bg-[#4C4BFF]/10 hover:text-[#4C4BFF]",
+    dot: "bg-gradient-to-br from-[#4C4BFF] to-[#FF8C3A] shadow-[#E647A7]/20",
+  },
+];
 
 const iconBase = "rounded-xl p-2 transition duration-300 hover:-translate-y-0.5";
 const heartClass = `${iconBase} text-[#E647A7] hover:bg-[#E647A7]/10`;
@@ -41,22 +75,24 @@ export async function PublicNav() {
             <Link href="/" className="flex items-center transition-opacity duration-300 hover:opacity-80">
               <span className="tabellone-gradient w-fit text-3xl font-bold">tabellone</span>
             </Link>
-            <nav className="hidden items-center gap-8 md:flex">
-              <a href="/#billboards" className={linkClass}>
-                Browse Billboards
-              </a>
-              <a href="/#vehicle-ads" className={linkClass}>
-                Vehicle Ads
-              </a>
-              <a href="/#mall-ads" className={linkClass}>
-                Mall Ads
-              </a>
-              <Link href="/map" className={linkClass}>
-                Map
-              </Link>
-              <a href="/#about" className={linkClass}>
-                About
-              </a>
+            <nav className="hidden items-center gap-1 rounded-full bg-white/70 p-1 shadow-[0_4px_20px_-6px_rgba(76,75,255,0.25)] ring-1 ring-[#4C4BFF]/15 backdrop-blur md:flex">
+              {navLinks.map(({ href, label, hover, dot }) => {
+                const content = (
+                  <>
+                    <span className={`${dotBase} ${dot}`} aria-hidden="true" />
+                    {label}
+                  </>
+                );
+                return href.startsWith("/#") ? (
+                  <a key={href} href={href} className={`${linkBase} ${hover}`}>
+                    {content}
+                  </a>
+                ) : (
+                  <Link key={href} href={href} className={`${linkBase} ${hover}`}>
+                    {content}
+                  </Link>
+                );
+              })}
             </nav>
             <div className="flex items-center gap-3">
               {advertiserOrgId ? (

@@ -5,6 +5,16 @@ import { Badge } from "@/components/ui";
 import { Panel, SURFACE } from "@/components/dashboard/DashboardUI";
 import { BannerAccountActions } from "@/components/layout/BannerAccountActions";
 import {
+  HERO_PRIMARY_BUTTON,
+  HERO_SECONDARY_BUTTON,
+  HERO_SECTION_CLASS,
+  HeroButtonIcon,
+  HeroChips,
+  HeroDecor,
+  HeroHighlight,
+  HeroStat,
+} from "@/components/dashboard/HeroBanner";
+import {
   LazyCityReachChart as CityReachChart,
   LazyCostEfficiencyChart as CostEfficiencyChart,
   LazySpendByTypeChart as SpendByTypeChart,
@@ -171,26 +181,6 @@ function MetricBoard({
   );
 }
 
-function HeroStat({
-  label,
-  value,
-  hint,
-}: {
-  label: string;
-  value: string | number;
-  hint?: string;
-}) {
-  return (
-    <div className="min-w-0">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-white/65">{label}</p>
-      <p className="mt-1 truncate text-2xl font-semibold tabular-nums tracking-tight text-white sm:text-[1.65rem]">
-        {value}
-      </p>
-      {hint ? <p className="mt-0.5 text-xs text-white/60">{hint}</p> : null}
-    </div>
-  );
-}
-
 export default async function AdvertiserDashboardPage() {
   const { session, organizationName } = redirectToRoleArea(
     await getLiveSession(),
@@ -202,58 +192,53 @@ export default async function AdvertiserDashboardPage() {
 
   return (
     <div className="space-y-7">
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#4C4BFF] via-[#5E49F6] to-[#8C47EE] px-7 py-7 text-white shadow-[0_20px_40px_-20px_rgba(76,75,255,0.6)] sm:px-9">
-        <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/10 blur-2xl" />
-        <div className="pointer-events-none absolute -bottom-24 right-40 h-56 w-56 rounded-full bg-[#F06B3B]/30 blur-3xl" />
+      <section className={HERO_SECTION_CLASS}>
+        <HeroDecor />
         <BannerAccountActions className="absolute right-5 top-5 z-10 sm:right-7" />
         <div className="relative">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70">Advertiser</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-            Welcome, {greeting}
+          <HeroChips role="Advertiser" />
+          <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+            Welcome, <HeroHighlight>{greeting}</HeroHighlight>
           </h1>
           <p className="mt-2 max-w-xl text-sm text-white/80">
             Campaigns, bookings, spend, and what needs your attention next
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
-            <Link
-              href="/advertiser/campaigns"
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#4C4BFF] shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-white/95"
-            >
-              <Plus className="h-4 w-4" /> Create campaign
+            <Link href="/advertiser/campaigns" className={HERO_PRIMARY_BUTTON}>
+              <HeroButtonIcon icon={Plus} />
+              Create campaign
             </Link>
-            <Link
-              href="/marketplace"
-              className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/30 transition hover:-translate-y-0.5 hover:bg-white/25"
-            >
+            <Link href="/marketplace" className={HERO_SECONDARY_BUTTON}>
               Browse ad spaces <ArrowUpRight className="h-4 w-4" />
             </Link>
-            <Link
-              href="/advertiser/wallet"
-              className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/30 transition hover:-translate-y-0.5 hover:bg-white/25"
-            >
+            <Link href="/advertiser/wallet" className={HERO_SECONDARY_BUTTON}>
               <Wallet className="h-4 w-4" /> Add funds
             </Link>
           </div>
-          <div className="mt-6 grid gap-5 border-t border-white/15 pt-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <HeroStat
               label="Active campaigns"
               value={data.kpis.activeCampaigns}
               hint={`${data.kpis.totalCampaigns} total`}
+              icon={Megaphone}
             />
             <HeroStat
               label="Total spend"
               value={formatCurrency(data.kpis.totalSpend)}
               hint="Completed payments"
+              icon={IndianRupee}
             />
             <HeroStat
               label="Est. daily reach"
               value={data.kpis.estimatedReach.toLocaleString("en-IN")}
               hint="Footfall of approved spaces"
+              icon={MapPin}
             />
             <HeroStat
               label="Avg cost / 1k"
               value={data.kpis.avgCpm != null ? formatCurrency(data.kpis.avgCpm) : "—"}
               hint="Footfall CPM proxy (not CTR/ROAS)"
+              icon={Gauge}
             />
           </div>
         </div>

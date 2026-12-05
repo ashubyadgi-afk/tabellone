@@ -9,18 +9,28 @@ import {
   CreditCard,
   Crown,
   LifeBuoy,
-  LogOut,
   Receipt,
   Settings,
+  ArrowUpRight,
+  Store,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import {
+  SidebarFooter,
+  SidebarLogo,
+  SidebarNavLink,
+  SidebarSectionLabel,
+  SidebarWaves,
+} from "@/components/layout/SidebarDecor";
 
-const nav = [
+const workspaceNav = [
   { href: "/advertiser/dashboard", label: "Overview", icon: LayoutDashboard },
   { href: "/advertiser/campaigns", label: "Campaigns", icon: Megaphone },
   { href: "/advertiser/booking-requests", label: "Bookings", icon: CalendarClock },
   { href: "/advertiser/payments", label: "Payments", icon: Receipt },
   { href: "/advertiser/wallet", label: "Wallet", icon: CreditCard },
+];
+
+const accountNav = [
   { href: "/advertiser/subscription", label: "Subscription", icon: Crown },
   { href: "/advertiser/concerns", label: "Queries", icon: LifeBuoy },
   { href: "/advertiser/settings", label: "Settings", icon: Settings },
@@ -35,66 +45,46 @@ export function AdvertiserSidebar({
 }) {
   const pathname = usePathname();
 
-  return (
-    <aside className="flex h-screen w-64 shrink-0 flex-col border-r border-white/10 tabellone-pane text-white">
-      <div className="shrink-0 border-b border-white/10 px-3 pb-3 pt-3">
-        <div className="tabellone-logo-strip flex min-h-16 items-center px-4 py-2.5">
-          <Link href="/" className="block">
-            <span className="tabellone-gradient text-2xl font-bold tracking-tight">
-              tabellone
-            </span>
-            <p className="text-[10px] font-medium uppercase tracking-widest text-slate-500">
-              Advertiser
-            </p>
-          </Link>
-        </div>
-      </div>
+  const isActive = (href: string) =>
+    pathname === href || pathname.startsWith(href + "/");
 
-      <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto p-4">
-        {nav.map((item) => {
-          const active =
-            pathname === item.href || pathname.startsWith(item.href + "/");
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition",
-                active
-                  ? "bg-[#4C4BFF]/20 text-white"
-                  : "text-slate-300 hover:bg-white/5 hover:text-white"
-              )}
-            >
-              <item.icon className="h-4 w-4 shrink-0" />
-              {item.label}
-            </Link>
-          );
-        })}
+  return (
+    <aside className="dashboard-sidebar-pane flex h-screen w-64 shrink-0 flex-col text-white">
+      <SidebarWaves />
+      <SidebarLogo caption="Advertiser" />
+
+      <nav className="min-h-0 flex-1 space-y-5 overflow-y-auto px-3 pb-3 pt-2">
+        <div>
+          <SidebarSectionLabel>Workspace</SidebarSectionLabel>
+          <div className="space-y-0.5">
+            {workspaceNav.map((item) => (
+              <SidebarNavLink key={item.href} {...item} active={isActive(item.href)} />
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <SidebarSectionLabel>Account</SidebarSectionLabel>
+          <div className="space-y-0.5">
+            {accountNav.map((item) => (
+              <SidebarNavLink key={item.href} {...item} active={isActive(item.href)} />
+            ))}
+          </div>
+        </div>
+
         <Link
           href="/marketplace"
-          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-orange-300 hover:bg-white/5"
+          className="mt-1 flex items-center justify-between gap-2 rounded-xl bg-gradient-to-r from-[#e647a7]/25 to-[#ff8c3a]/30 px-3 py-2.5 text-sm font-semibold text-white shadow-[inset_0_0_0_1px_rgba(255,140,58,0.35)] transition hover:from-[#e647a7]/35 hover:to-[#ff8c3a]/45"
         >
-          Browse marketplace →
+          <span className="flex items-center gap-2">
+            <Store className="h-4 w-4 text-[#ff8c3a]" />
+            Browse marketplace
+          </span>
+          <ArrowUpRight className="h-4 w-4 text-[#ff8c3a]" />
         </Link>
       </nav>
 
-      <div className="shrink-0 border-t border-white/10 p-4">
-        <div className="rounded-xl bg-white/5 p-3">
-          <p className="truncate text-sm font-medium text-white">
-            {organizationName}
-          </p>
-          <p className="truncate text-xs text-slate-400">{userEmail}</p>
-        </div>
-        <form action="/api/v1/auth/logout" method="POST" className="mt-3">
-          <button
-            type="submit"
-            className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-slate-300 hover:bg-white/5 hover:text-white"
-          >
-            <LogOut className="h-4 w-4" />
-            Sign out
-          </button>
-        </form>
-      </div>
+      <SidebarFooter title={organizationName} subtitle={userEmail} />
     </aside>
   );
 }

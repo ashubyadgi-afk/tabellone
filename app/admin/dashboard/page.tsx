@@ -7,6 +7,13 @@ import {
 } from "@/components/dashboard/DashboardUI";
 import { BannerAccountActions } from "@/components/layout/BannerAccountActions";
 import {
+  HERO_SECTION_CLASS,
+  HeroChips,
+  HeroDecor,
+  HeroHighlight,
+  HeroStat,
+} from "@/components/dashboard/HeroBanner";
+import {
   LazyAdminRevenueTrendChart as AdminRevenueTrendChart,
   LazyCitiesBarChart as CitiesBarChart,
   LazyCommissionMixChart as CommissionMixChart,
@@ -120,26 +127,6 @@ function MetricBoard({
   );
 }
 
-function HeroStat({
-  label,
-  value,
-  hint,
-}: {
-  label: string;
-  value: string | number;
-  hint?: string;
-}) {
-  return (
-    <div className="min-w-0">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-white/65">{label}</p>
-      <p className="mt-1 truncate text-2xl font-semibold tabular-nums tracking-tight text-white sm:text-[1.65rem]">
-        {value}
-      </p>
-      {hint ? <p className="mt-0.5 text-xs text-white/60">{hint}</p> : null}
-    </div>
-  );
-}
-
 function QueueChip({
   label,
   value,
@@ -190,36 +177,41 @@ export default async function AdminDashboardPage() {
 
   return (
     <div className="space-y-7">
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#4C4BFF] via-[#5E49F6] to-[#8C47EE] px-7 py-7 text-white shadow-[0_20px_40px_-20px_rgba(76,75,255,0.6)] sm:px-9">
-        <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/10 blur-2xl" />
-        <div className="pointer-events-none absolute -bottom-24 right-40 h-56 w-56 rounded-full bg-[#F06B3B]/30 blur-3xl" />
+      <section className={HERO_SECTION_CLASS}>
+        <HeroDecor />
         <BannerAccountActions className="absolute right-5 top-5 z-10 sm:right-7" />
         <div className="relative">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70">Admin</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Platform overview</h1>
+          <HeroChips role="Admin" />
+          <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+            <HeroHighlight>Platform overview</HeroHighlight>
+          </h1>
           <p className="mt-2 max-w-xl text-sm text-white/80">
             Snapshot of booked marketplace value, firms, and queues — not a live settlement ledger
           </p>
-          <div className="mt-6 grid gap-5 border-t border-white/15 pt-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <HeroStat
               label="Booked GMV"
               value={formatCurrency(kpi.business.gmv)}
               hint={`${kpi.business.pricedBookings} priced requests`}
+              icon={IndianRupee}
             />
             <HeroStat
               label="Commission"
               value={formatCurrency(kpi.business.platformCommission)}
               hint={`${kpi.business.takeRate}% take rate`}
+              icon={Receipt}
             />
             <HeroStat
               label="Collected"
               value={formatCurrency(kpi.payments.successfulAmount)}
               hint={`${kpi.payments.successfulCount} payments`}
+              icon={CreditCard}
             />
             <HeroStat
               label="Needs attention"
               value={pendingReviews + kpi.moderation.openConcerns + kpi.moderation.pendingKyc}
               hint={`${pendingReviews} reviews · ${kpi.moderation.pendingKyc} KYC`}
+              icon={AlertTriangle}
             />
           </div>
         </div>
