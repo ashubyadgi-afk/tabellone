@@ -142,8 +142,8 @@ export function SidebarNavLink({
 export function SidebarLogo({ caption }: { caption: string }) {
   return (
     <div className="shrink-0 px-3 pb-2 pt-3">
-      <div className="tabellone-logo-strip flex min-h-16 items-center px-4 py-2.5">
-        <Link href="/" className="block">
+      <div className="tabellone-logo-strip px-4 py-2.5">
+        <Link href="/" className="block min-w-0">
           <span className="tabellone-gradient text-2xl font-bold tracking-tight">
             tabellone
           </span>

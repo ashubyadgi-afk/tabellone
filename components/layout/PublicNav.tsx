@@ -72,8 +72,11 @@ export async function PublicNav() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-[#4C4BFF] via-[#E647A7] to-[#FF8C3A]" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between">
-            <Link href="/" className="flex items-center transition-opacity duration-300 hover:opacity-80">
-              <span className="tabellone-gradient w-fit text-3xl font-bold">tabellone</span>
+            <Link
+              href="/"
+              className="tabellone-logo-strip tabellone-logo-strip-quiet inline-flex items-center px-3 py-1 transition-opacity duration-300 hover:opacity-80"
+            >
+              <span className="tabellone-gradient w-fit text-3xl font-bold leading-none">tabellone</span>
             </Link>
             <nav className="hidden items-center gap-1 rounded-full bg-white/70 p-1 shadow-[0_4px_20px_-6px_rgba(76,75,255,0.25)] ring-1 ring-[#4C4BFF]/15 backdrop-blur md:flex">
               {navLinks.map(({ href, label, hover, dot }) => {
